@@ -1,0 +1,523 @@
+/* ===========================
+   BOOKING FLOW SECTION
+   =========================== */
+.booking-section {
+  background: linear-gradient(180deg, var(--bg-main) 0%, var(--secondary-light) 60%, var(--bg-main) 100%);
+}
+
+.booking-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ---- Booking Card ---- */
+.booking-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: 48px;
+}
+
+.booking-card-content {
+  padding: 0 40px 40px;
+}
+
+/* ---- Step Indicator Bar ---- */
+.step-indicator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 40px 24px;
+  gap: 0;
+}
+
+.step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.step-dot span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: white;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  z-index: 1;
+}
+
+.step-dot label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.step-dot.active span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.step-dot.active label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.step-dot.completed span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.step-connector-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border-color);
+  margin: 0 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  max-width: 120px;
+}
+
+.connector-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: var(--radius-full);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Step Content ---- */
+.step-content-panel {
+  animation: stepSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stepSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.step-description {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* ---- Step 1: Services Grid ---- */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.service-card-select {
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  background: white;
+  text-align: left;
+}
+
+.service-card-select:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.service-card-select.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.service-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.service-card-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.service-card-price-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.service-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.service-dur {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.service-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.select-btn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.service-card-select:hover .select-btn-badge,
+.service-card-select.selected .select-btn-badge {
+  gap: 8px;
+}
+
+/* ---- Step 2: Preferences ---- */
+.form-group-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-btn {
+  padding: 8px 18px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.virtual-session-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+}
+
+.notice-icon {
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notice-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.notice-text p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---- Step 3: Schedule Grid ---- */
+.scheduling-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.scheduling-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.account-field-group {
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+}
+
+.signed-in-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signed-in-account strong,
+.signed-in-account span {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.signed-in-account span { color: var(--text-muted); margin-top: 3px; }
+
+.account-sign-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  color: var(--primary);
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.time-slots-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.time-slot-btn {
+  padding: 9px 8px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.time-slot-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.time-slot-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* ---- Booking Summary ---- */
+.booking-summary-preview {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.booking-summary-preview h5 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.summary-pills span {
+  font-size: 0.83rem;
+  padding: 5px 12px;
+  background: var(--primary-light);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+}
+
+.summary-pills strong {
+  color: var(--primary);
+}
+
+/* ---- Navigation Buttons ---- */
+.wizard-navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.booking-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pay-now-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.payment-status {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 0.82rem;
+}
+
+.payment-status.success { color: #047857; }
+.payment-status.error { color: #b91c1c; }
+
+/* ---- Success Card ---- */
+.success-card {
+  text-align: center;
+  padding: 56px 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: stepSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.success-icon {
+  color: var(--accent);
+  animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.success-title {
+  font-size: 1.6rem;
+  color: var(--text-main);
+}
+
+.success-msg {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.success-details {
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.success-footer-msg {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 460px;
+  line-height: 1.6;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .booking-card-content {
+    padding: 0 20px 28px;
+  }
+
+  .step-indicator-bar {
+    padding: 24px 20px 16px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduling-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .time-slots-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .success-card {
+    padding: 40px 24px;
+  }
+
+  .booking-action-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-slots-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step-connector-line {
+    max-width: 60px;
+  }
+
+  .wizard-navigation-buttons,
+  .booking-action-group {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
